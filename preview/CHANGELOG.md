@@ -1,5 +1,13 @@
 # @tabler/preview
 
+## 1.8.3
+
+### Patch Changes
+
+- cb46ef8: Fixed the icon count in `icons-info.json` to include filled icons, not only outline ones.
+- b729d57: Fixed track durations displaying 60 seconds when rounding to the next minute.
+- cb46ef8: Updated Tabler Icons to v3.56.0.
+
 ## 1.8.2
 
 ### Patch Changes
