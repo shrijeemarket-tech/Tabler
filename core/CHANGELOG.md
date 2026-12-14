@@ -1,5 +1,18 @@
 # @tabler/core
 
+## 1.8.3
+
+### Patch Changes
+
+- cb61c28: Fixed the doubled shadow under `.btn-group` and `.btn-group-vertical`, drawn by the group and again by each of its buttons.
+- 74b4fdb: Fixed the gap between a dropdown toggle and a menu placed without Popper (`data-bs-popper="static"`): the menu's 1px edge ring used the whole 1px spacer, so the menu touched the toggle. `$dropdown-spacer` is now 2px, which matches Popper's default offset.
+- 0ea89d1: Fixed anchor links to rows in tables with a `.sticky-top` header, so the header no longer covers the target row.
+- beab521: Fixed body rows showing through a `.sticky-top` table header.
+- 2da3370: Fixed `.nav-link` keeping its hover background after a click: the background now shows on `:hover` and `:focus-visible` instead of `:focus`. `.nav-underline` links no longer get a hover background, like `.nav-bordered`; their active link is now `--primary` and hover darkens the text to `--body-color`
+  (`$nav-underline-link-hover-color`).
+- 6929ab7: Fixed the thumb of a disabled `.form-range` showing almost black: `$form-range-thumb-disabled-bg` now mixes the body colour at 40% (the strength of `--tblr-disabled-color`) with `--tblr-bg-surface`, so the thumb is a light, opaque grey and the track does not show through it.
+- 2515626: Fixed native Dropzone styles affecting file inputs and other elements that share its class names outside the component.
+
 ## 1.8.2
 
 ### Patch Changes

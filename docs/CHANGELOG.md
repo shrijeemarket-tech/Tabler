@@ -1,5 +1,12 @@
 # @tabler/docs
 
+## 1.8.3
+
+### Patch Changes
+
+- 45ed4bc: Added a `.card-footer-borderless` example and class reference entry to the card docs.
+- cb46ef8: Fixed the icon count in `icons-info.json` to include filled icons, not only outline ones.
+
 ## 1.8.2
 
 ### Patch Changes
