@@ -1,0 +1,41 @@
+name: CI/CD Pipeline
+
+# 1. Trigger: Run this workflow whenever code is pushed to the 'main' branch
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    # 2. Environment: Run on a fresh Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    steps:
+      # 3. Load Code: Checks out your repository code onto the runner
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # 4. Setup Environment: Install Node.js (replace with setup-python, setup-java, etc.)
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 5. Continuous Integration (CI): Install dependencies and run tests/builds
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build project
+        run: npm run build
+
+      - name: Run tests
+        run: npm test
+
+      # 6. Continuous Deployment (CD): Deploy your built code
+      - name: Deploy application
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Deploying application to server..."
+          # Add your deployment script, Docker push, or cloud CLI commands here
